@@ -1,0 +1,162 @@
+[
+  {
+    "sku": "PNT-INT-STD",
+    "name": "Interior wall painting (standard emulsion)",
+    "category": "Painting",
+    "unit": "per_sqft",
+    "unit_price": 18,
+    "description": "Two coats of standard emulsion on interior walls, includes primer and minor putty work."
+  },
+  {
+    "sku": "PNT-INT-PREM",
+    "name": "Interior wall painting (premium emulsion)",
+    "category": "Painting",
+    "unit": "per_sqft",
+    "unit_price": 32,
+    "description": "Two coats of premium washable emulsion, includes primer and full putty."
+  },
+  {
+    "sku": "PNT-EXT-STD",
+    "name": "Exterior wall painting (weatherproof)",
+    "category": "Painting",
+    "unit": "per_sqft",
+    "unit_price": 26,
+    "description": "Weatherproof exterior emulsion, two coats with primer."
+  },
+  {
+    "sku": "PNT-ENAMEL-DOOR",
+    "name": "Door and window enamel painting",
+    "category": "Painting",
+    "unit": "per_unit",
+    "unit_price": 450,
+    "description": "Enamel paint for a single door or window frame, two coats."
+  },
+  {
+    "sku": "TIL-FLOOR-CER",
+    "name": "Ceramic floor tiling",
+    "category": "Tiling",
+    "unit": "per_sqft",
+    "unit_price": 85,
+    "description": "Supply and lay ceramic floor tiles, includes cement and labour. Premium tiles priced separately."
+  },
+  {
+    "sku": "TIL-WALL-BATH",
+    "name": "Bathroom wall tiling",
+    "category": "Tiling",
+    "unit": "per_sqft",
+    "unit_price": 95,
+    "description": "Supply and lay ceramic wall tiles in bathrooms, includes waterproof grouting."
+  },
+  {
+    "sku": "TIL-REGROUT",
+    "name": "Tile regrouting and repair",
+    "category": "Tiling",
+    "unit": "per_sqft",
+    "unit_price": 35,
+    "description": "Remove old grout and re-grout existing tiles; minor tile replacement included."
+  },
+  {
+    "sku": "PLM-TAP-REPLACE",
+    "name": "Tap or faucet replacement",
+    "category": "Plumbing",
+    "unit": "per_unit",
+    "unit_price": 350,
+    "description": "Replace a single tap or faucet, labour only; fitting supplied by customer."
+  },
+  {
+    "sku": "PLM-LEAK-FIX",
+    "name": "Pipe leak repair",
+    "category": "Plumbing",
+    "unit": "per_hour",
+    "unit_price": 400,
+    "description": "Diagnose and repair a pipe or joint leak, charged hourly plus materials."
+  },
+  {
+    "sku": "PLM-WC-INSTALL",
+    "name": "WC / toilet installation",
+    "category": "Plumbing",
+    "unit": "per_unit",
+    "unit_price": 2200,
+    "description": "Install a western-style WC, includes seal and connection; unit supplied by customer."
+  },
+  {
+    "sku": "ELE-POINT",
+    "name": "New electrical point or socket",
+    "category": "Electrical",
+    "unit": "per_unit",
+    "unit_price": 550,
+    "description": "Add a new switch or socket point, includes wiring up to 5m and labour."
+  },
+  {
+    "sku": "ELE-FAN-INSTALL",
+    "name": "Ceiling fan installation",
+    "category": "Electrical",
+    "unit": "per_unit",
+    "unit_price": 400,
+    "description": "Install a ceiling fan at an existing point; fan supplied by customer."
+  },
+  {
+    "sku": "ELE-REWIRE-ROOM",
+    "name": "Room rewiring",
+    "category": "Electrical",
+    "unit": "per_room",
+    "unit_price": 4500,
+    "description": "Full concealed rewiring of a single room, includes points and MCB check."
+  },
+  {
+    "sku": "FLR-LAMINATE",
+    "name": "Laminate wood flooring",
+    "category": "Flooring",
+    "unit": "per_sqft",
+    "unit_price": 140,
+    "description": "Supply and install laminate wood flooring with underlay."
+  },
+  {
+    "sku": "FLR-VINYL",
+    "name": "Vinyl flooring",
+    "category": "Flooring",
+    "unit": "per_sqft",
+    "unit_price": 75,
+    "description": "Supply and lay vinyl sheet or plank flooring on a leveled surface."
+  },
+  {
+    "sku": "WPF-BATH",
+    "name": "Bathroom waterproofing",
+    "category": "Waterproofing",
+    "unit": "per_sqft",
+    "unit_price": 110,
+    "description": "Chemical waterproofing treatment for bathroom floor and walls before tiling."
+  },
+  {
+    "sku": "WPF-TERRACE",
+    "name": "Terrace and roof waterproofing",
+    "category": "Waterproofing",
+    "unit": "per_sqft",
+    "unit_price": 65,
+    "description": "Terrace waterproofing with chemical coating and screed, excludes major structural repair."
+  },
+  {
+    "sku": "CRP-DOOR-INSTALL",
+    "name": "Door installation",
+    "category": "Carpentry",
+    "unit": "per_unit",
+    "unit_price": 1200,
+    "description": "Install a flush or wooden door with frame and fittings; door supplied by customer."
+  },
+  {
+    "sku": "CRP-WARDROBE",
+    "name": "Built-in wardrobe",
+    "category": "Carpentry",
+    "unit": "per_sqft",
+    "unit_price": 1350,
+    "description": "Custom built-in plywood wardrobe with laminate finish, priced per sqft of front area."
+  },
+  {
+    "sku": "CLN-POST-WORK",
+    "name": "Post-work deep cleaning",
+    "category": "Cleaning",
+    "unit": "per_room",
+    "unit_price": 600,
+    "description": "Deep cleaning of a room after renovation work, debris removal included."
+  }
+]

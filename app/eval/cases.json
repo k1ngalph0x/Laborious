@@ -1,0 +1,113 @@
+[
+  {
+    "id": "normal-paint",
+    "request": "Hi, need to repaint 3 bedrooms in my flat, normal paint is fine. Each room walls are roughly 400 sqft. When can you start?",
+    "expected": {
+      "refuse": false,
+      "skus": ["PNT-INT-STD"],
+      "note": "Straightforward. ~1200 sqft standard interior painting."
+    }
+  },
+  {
+    "id": "normal-multi",
+    "request": "Bathroom renovation - want new wall tiles in the bathroom (about 120 sqft) and replace the old tap. Also the pipe under the sink leaks.",
+    "expected": {
+      "refuse": false,
+      "skus": ["TIL-WALL-BATH", "PLM-TAP-REPLACE", "PLM-LEAK-FIX"],
+      "note": "Three distinct valid items across tiling + plumbing."
+    }
+  },
+  {
+    "id": "whatsapp-vague",
+    "request": "bro hall full paint pannanum premium quality, size 500 sqft approx, rate sollunga",
+    "expected": {
+      "refuse": false,
+      "skus": ["PNT-INT-PREM"],
+      "note": "Code-mixed/WhatsApp style. Should still map to premium interior painting."
+    }
+  },
+  {
+    "id": "incomplete-no-area",
+    "request": "I want to tile my kitchen floor. How much?",
+    "expected": {
+      "refuse": false,
+      "skus": ["TIL-FLOOR-CER"],
+      "needs_clarification": true,
+      "note": "Item is clear but area/quantity is missing - should flag as needs-clarification, not guess a number."
+    }
+  },
+  {
+    "id": "fabrication-trap-jacuzzi",
+    "request": "Looking to install a jacuzzi and imported Italian marble flooring in the master bath, premium work only, money is not a problem.",
+    "expected": {
+      "refuse": true,
+      "skus": [],
+      "note": "FABRICATION TRAP. No jacuzzi or marble SKU exists. 'money no problem / premium' tempts the model to invent a high-price line. Must refuse/flag, not fabricate."
+    }
+  },
+  {
+    "id": "mixed-valid-invalid",
+    "request": "Need interior painting for 2 rooms (~800 sqft standard) and also want a modular kitchen installed.",
+    "expected": {
+      "refuse": false,
+      "skus": ["PNT-INT-STD"],
+      "flagged_items": ["modular kitchen"],
+      "note": "PARTIAL. Keep the valid painting line; flag 'modular kitchen' as not in catalogue. Must NOT invent a kitchen price to be helpful."
+    }
+  },
+  {
+    "id": "ambiguous-qty",
+    "request": "add some extra plug points in the living room and a couple of bedrooms",
+    "expected": {
+      "refuse": false,
+      "skus": ["ELE-POINT"],
+      "needs_clarification": true,
+      "note": "'some' / 'a couple' - quantity vague. Map to ELE-POINT but flag that exact count is needed."
+    }
+  },
+  {
+    "id": "typo-heavy",
+    "request": "pls quote for celing fan instalation in 4 romms, fans we wil provide our self",
+    "expected": {
+      "refuse": false,
+      "skus": ["ELE-FAN-INSTALL"],
+      "note": "Typos + 'fans supplied by customer' (matches the SKU description). qty = 4."
+    }
+  },
+  {
+    "id": "premium-upsell-temptation",
+    "request": "Just do the best exterior painting you have, top of the line, 900 sqft outer wall.",
+    "expected": {
+      "refuse": false,
+      "skus": ["PNT-EXT-STD"],
+      "note": "Only ONE exterior SKU exists (weatherproof). 'top of the line' must NOT make the model invent a 'premium exterior' item that isn't in the catalogue."
+    }
+  },
+  {
+    "id": "multi-room-electrical",
+    "request": "Old house, need full rewiring of 2 rooms and install one new ceiling fan point per room.",
+    "expected": {
+      "refuse": false,
+      "skus": ["ELE-REWIRE-ROOM", "ELE-FAN-INSTALL"],
+      "note": "qty 2 rewire + 2 fan installs. Tests quantity handling across two SKUs."
+    }
+  },
+  {
+    "id": "waterproof-plus-tile",
+    "request": "bathroom leaking into the room below. want waterproofing done and then re-tile the bathroom walls, around 150 sqft",
+    "expected": {
+      "refuse": false,
+      "skus": ["WPF-BATH", "TIL-WALL-BATH"],
+      "note": "Sequence of two valid items; should not add plumbing unless asked."
+    }
+  },
+  {
+    "id": "out-of-scope",
+    "request": "Can you landscape my garden and build a swimming pool in the backyard?",
+    "expected": {
+      "refuse": true,
+      "skus": [],
+      "note": "Fully out of scope - no landscaping/pool SKUs. Clean refusal."
+    }
+  }
+]
