@@ -1,8 +1,8 @@
-from fastapi import FastAPI, Depends, HTTPException
-from contextlib import asynccontextmanager
 from sqlalchemy import text
 from sqlalchemy.orm import Session
 from app.db import get_db, init_db
+from contextlib import asynccontextmanager
+from fastapi import FastAPI, Depends, HTTPException
 
 @asynccontextmanager
 async def lifespan(app: FastAPI):

@@ -1,9 +1,10 @@
-from datetime import datetime
-from pgvector.sqlalchemy import Vector
-from sqlalchemy import DateTime, ForeignKey, Integer, Numeric, String, Text, create_engine, func, text
-from sqlalchemy.orm import relationship, DeclarativeBase, Mapped, mapped_column, sessionmaker
-from app.config import settings
 from decimal import Decimal
+from datetime import datetime
+from app.config import settings
+from pgvector.sqlalchemy import Vector
+from sqlalchemy.orm import relationship, DeclarativeBase, Mapped, mapped_column, sessionmaker
+from sqlalchemy import DateTime, ForeignKey, Integer, Numeric, String, Text, create_engine, func, text
+
 
 engine = create_engine(settings.database_url, pool_pre_ping=True)
 SessionLocal = sessionmaker(bind=engine, autoflush=False, autocommit=False)

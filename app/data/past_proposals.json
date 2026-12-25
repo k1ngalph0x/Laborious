@@ -1,0 +1,87 @@
+[
+  {
+    "proposal_id": "PROP-001",
+    "customer_request": "Repaint a 3-bedroom apartment using standard emulsion paint. Each room has approximately 400 sqft of wall area.",
+    "items": [
+      {
+        "sku": "PNT-INT-STD",
+        "quantity": 1200,
+        "unit_price": 18
+      }
+    ],
+    "notes": "Standard interior repainting across three bedrooms. Customer preferred an economical paint option."
+  },
+  {
+    "proposal_id": "PROP-002",
+    "customer_request": "Renovate a bathroom by replacing the wall tiles, repairing the existing grout and installing chemical waterproofing.",
+    "items": [
+      {
+        "sku": "WPF-BATH",
+        "quantity": 150,
+        "unit_price": 110
+      },
+      {
+        "sku": "TIL-WALL-BATH",
+        "quantity": 150,
+        "unit_price": 95
+      },
+      {
+        "sku": "TIL-REGROUT",
+        "quantity": 150,
+        "unit_price": 35
+      }
+    ],
+    "notes": "Bathroom renovation involving waterproofing, wall tiling and grout repair. Waterproofing is completed before tile installation."
+  },
+  {
+    "proposal_id": "PROP-003",
+    "customer_request": "Fix a leaking pipe underneath the kitchen sink and replace two old faucets. The customer will supply the new faucets.",
+    "items": [
+      {
+        "sku": "PLM-LEAK-FIX",
+        "quantity": 2,
+        "unit_price": 400
+      },
+      {
+        "sku": "PLM-TAP-REPLACE",
+        "quantity": 2,
+        "unit_price": 350
+      }
+    ],
+    "notes": "Plumbing maintenance involving pipe leak diagnosis and faucet replacement. Leak repair estimated at two labour hours."
+  },
+  {
+    "proposal_id": "PROP-004",
+    "customer_request": "Install ceiling fans in four bedrooms and add two new electrical socket points in the living room.",
+    "items": [
+      {
+        "sku": "ELE-FAN-INSTALL",
+        "quantity": 4,
+        "unit_price": 400
+      },
+      {
+        "sku": "ELE-POINT",
+        "quantity": 2,
+        "unit_price": 550
+      }
+    ],
+    "notes": "Electrical installation work. Customer supplies all four ceiling fans."
+  },
+  {
+    "proposal_id": "PROP-005",
+    "customer_request": "Renovate a small terrace by applying waterproofing treatment and installing vinyl flooring in the living room.",
+    "items": [
+      {
+        "sku": "WPF-TERRACE",
+        "quantity": 300,
+        "unit_price": 65
+      },
+      {
+        "sku": "FLR-VINYL",
+        "quantity": 250,
+        "unit_price": 75
+      }
+    ],
+    "notes": "Combined waterproofing and flooring project. Terrace area is approximately 300 sqft and living room flooring area is approximately 250 sqft."
+  }
+]
