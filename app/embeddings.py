@@ -4,7 +4,7 @@ from app.config import settings
 
 client = ollama.Client(host=settings.ollama_host)
 
-def ember_document(texts: list[str]) -> list[list[float]]:
+def embed_document(texts: list[str]) -> list[list[float]]:
     if not texts:
         return []
 
