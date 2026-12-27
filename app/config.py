@@ -5,7 +5,9 @@ class Settings(BaseSettings):
     embedding_dim: int 
     embedding_model: str
     ollama_host: str
-
+    llm_model: str
+    llm_provider: str
+    
     model_config = SettingsConfigDict(
         env_file = ".env",
         extra = "ignore"
