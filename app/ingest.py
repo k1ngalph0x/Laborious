@@ -17,7 +17,7 @@ def load_json(filepath: str | Path) -> Any:
         with path.open("r", encoding="utf-8") as file:
             return json.load(file)        
     except json.JSONDecodeError as exc:
-        raise ValueError(f"Invalid JSON in '{path.name} : {exc}") from exc
+        raise ValueError(f"Invalid JSON in '{path.name}' : {exc}") from exc
 
 
 def build_catalogue_text(item: dict[str, Any]) -> str:
@@ -26,6 +26,22 @@ def build_catalogue_text(item: dict[str, Any]) -> str:
         f"Category: {item['category']}\n"
         f"Description: {item.get('description', '')}"
     ).strip()
+
+
+def build_proposal_text(proposal: dict[str, Any], catalogue_by_sku: dict[str, dict[str, Any]]) -> str:
+    lines = [
+        f"Request: {proposal['customer_request']}",
+        "Items used:"
+    ]
+
+    for item in proposal["items"]:
+        sku = item["sku"]
+        lines.append(f"- {catalogue_by_sku[sku]['name']} ({sku})")
+
+    if proposal.get("notes"):
+        lines.append(f"Notes: {proposal['notes']}")
+
+    return "\n".join(lines)
 
 
 def chunk_text(text: str, max_chars: int = 800, overlap: int = 100) -> list[str]:
@@ -94,7 +110,11 @@ def _upsert_embeddings(
     ).delete(synchronize_session = False)
 
 
-def ingest_catalogue(db: Session, items: list[dict[str, Any]], batch_size: int = 32) -> int:
+def ingest_catalogue(
+        db: Session, 
+        items: list[dict[str, Any]], 
+        batch_size: int = 32) -> int:
+    
     if not items:
         return 0
 
@@ -132,17 +152,51 @@ def ingest_catalogue(db: Session, items: list[dict[str, Any]], batch_size: int =
     return len(items)
 
 
+
+def ingest_proposals(
+        db: Session, 
+        proposals: list[dict[str, Any]], 
+        catalogue_items: list[dict[str, Any]],
+        batch_size: int = 32) -> int:
+    
+    if not proposals:
+        return 0
+
+    catalogue_by_sku = (
+        {item["sku"]: item for item in catalogue_items}
+        if catalogue_items
+        else None
+    )
+
+    docs = [
+        (proposal["proposal_id"], build_proposal_text(proposal, catalogue_by_sku))
+        for proposal in proposals
+    ]
+
+    embed_and_store(
+        db = db,
+        source_type = "proposal",
+        docs = docs,
+        #batch_size = batch_size
+    )
+
+    return len(proposals)
+        
+
+
 def main(data_dir: Path | None = None) -> None:
     DATA_DIR = Path(__file__).resolve().parent.parent / "data"
     
     init_db()
 
     catalogue = load_json(DATA_DIR / "catalogue.json")
+    proposals = load_json(DATA_DIR / "past_proposals.json")
 
     with SessionLocal.begin() as db:
         catalogue_count = ingest_catalogue(db, catalogue)
+        proposal_count = ingest_proposals(db, proposals, catalogue)
 
-    print(f"Ingested {catalogue_count} items")
+    print(f"Ingested {catalogue_count} items and {proposal_count} proposals")
 
 if __name__ == "__main__":
     main()
